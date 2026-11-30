@@ -4,7 +4,6 @@ export function useSeoPage(options: {
   path: MaybeRefOrGetter<string>
   image?: MaybeRefOrGetter<string | undefined>
   imageAlt?: MaybeRefOrGetter<string | undefined>
-  noIndex?: MaybeRefOrGetter<boolean | undefined>
 }) {
   const localePath = useLocalePath()
   const { locale } = useI18n()
@@ -17,7 +16,6 @@ export function useSeoPage(options: {
     const path = localePath(toValue(options.path))
     const imagePath = toValue(options.image) || '/images/og-default.svg'
     const imageAlt = toValue(options.imageAlt) || title
-    const noIndex = toValue(options.noIndex) ?? false
 
     return {
       title,
@@ -26,7 +24,7 @@ export function useSeoPage(options: {
       image: toAbsoluteUrl(imagePath, siteUrl.value),
       imageAlt,
       locale: locale.value === 'en' ? 'en_US' : 'ru_RU',
-      robots: noIndex ? 'noindex, nofollow' : 'index, follow',
+      robots: 'noindex, nofollow, noarchive, nosnippet, noimageindex',
     }
   })
 

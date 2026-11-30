@@ -60,6 +60,14 @@ export default defineNuxtConfig({
     },
   },
 
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex',
+      },
+    },
+  },
+
   app: {
     head: {
       title: 'coffee cherry',
@@ -77,7 +85,7 @@ export default defineNuxtConfig({
         },
         { name: 'author', content: 'coffee cherry' },
         { name: 'application-name', content: 'coffee cherry' },
-        { name: 'robots', content: 'index, follow' },
+        { name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet, noimageindex' },
         { name: 'format-detection', content: 'telephone=no' },
         { property: 'og:site_name', content: 'coffee cherry' },
         { property: 'og:type', content: 'website' },
