@@ -2,11 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
-  future: {
-    compatibilityVersion: 4,
-  },
-  srcDir: '.',
+  compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
   modules: ['@nuxt/eslint', 'shadcn-nuxt', '@pinia/nuxt', '@nuxtjs/i18n', '@vueuse/nuxt'],
@@ -54,13 +50,21 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/tailwind.css', '~/assets/scss/main.scss'],
+  css: ['~/assets/scss/tailwind.css', '~/assets/scss/main.scss'],
 
   runtimeConfig: {
     apiUrl: '',
     public: {
       apiUrl: '',
       socketUrl: '',
+    },
+  },
+
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex',
+      },
     },
   },
 
@@ -81,7 +85,7 @@ export default defineNuxtConfig({
         },
         { name: 'author', content: 'coffee cherry' },
         { name: 'application-name', content: 'coffee cherry' },
-        { name: 'robots', content: 'index, follow' },
+        { name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet, noimageindex' },
         { name: 'format-detection', content: 'telephone=no' },
         { property: 'og:site_name', content: 'coffee cherry' },
         { property: 'og:type', content: 'website' },

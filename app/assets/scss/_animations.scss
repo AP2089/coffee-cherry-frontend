@@ -1,0 +1,96 @@
+@use 'variables' as *;
+
+.reveal {
+  opacity: 0;
+  transition: opacity 0.85s $ease-premium;
+  will-change: opacity;
+
+  .reveal-media,
+  .reveal-copy > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s $ease-premium,
+      transform 0.55s $ease-premium;
+  }
+
+  .reveal-media img {
+    transform: scale(1.04);
+    transition: transform 0.9s $ease-premium;
+  }
+
+  &.is-visible {
+    opacity: 1;
+
+    .reveal-media {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.05s;
+
+      img {
+        transform: scale(1);
+        transition-delay: 0.08s;
+      }
+    }
+
+    .reveal-copy > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-copy > *:nth-child(1) {
+      transition-delay: 0.1s;
+    }
+    .reveal-copy > *:nth-child(2) {
+      transition-delay: 0.14s;
+    }
+    .reveal-copy > *:nth-child(3) {
+      transition-delay: 0.18s;
+    }
+    .reveal-copy > *:nth-child(4) {
+      transition-delay: 0.22s;
+    }
+    .reveal-copy > *:nth-child(5) {
+      transition-delay: 0.26s;
+    }
+    .reveal-copy > *:nth-child(6) {
+      transition-delay: 0.3s;
+    }
+    .reveal-copy > *:nth-child(7) {
+      transition-delay: 0.34s;
+    }
+    .reveal-copy > *:nth-child(8) {
+      transition-delay: 0.38s;
+    }
+  }
+}
+
+.reveal-delay-1 {
+  transition-delay: 0s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.06s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.12s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.18s;
+}
+
+.text-reveal {
+  overflow: hidden;
+
+  span {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: transform 1s $ease-premium;
+  }
+
+  &.is-visible span {
+    transform: translateY(0);
+  }
+}

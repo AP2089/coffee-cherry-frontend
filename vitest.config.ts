@@ -6,12 +6,13 @@ export default defineConfig({
   plugins: [vue()],
   test: {
     environment: 'happy-dom',
-    include: ['**/*.{test,spec}.ts'],
+    include: ['tests/**/*.{test,spec}.ts'],
     exclude: ['node_modules', '.nuxt', '.output'],
   },
   resolve: {
     alias: {
-      '~': fileURLToPath(new URL('./', import.meta.url)),
+      '~': fileURLToPath(new URL('./app', import.meta.url)),
+      '@': fileURLToPath(new URL('./app', import.meta.url)),
     },
   },
 })
