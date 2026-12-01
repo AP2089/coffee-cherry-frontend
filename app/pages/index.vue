@@ -38,10 +38,7 @@ const coffees = computed(() => coffeesResponse.value?.data)
         <CoffeeGrid v-else-if="coffees?.length" :coffees="coffees" />
         <div v-else class="mx-auto max-w-lg text-center py-16">
           <p class="font-serif text-3xl text-foreground/90">{{ $t('home.empty.title') }}</p>
-          <p class="mt-4 text-muted-foreground">
-            {{ $t('home.empty.description') }}
-            <code class="text-primary">docker compose exec backend npm run seed</code>
-          </p>
+          <p class="mt-4 text-muted-foreground">{{ $t('home.empty.description') }}</p>
         </div>
       </div>
     </section>
